@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+[Defines]
+  INF_VERSION = 0x0001001B
+  BASE_NAME = Gts7xlwifiUpstreamPlatformPei
+  FILE_GUID = 35e46745-504b-5de5-96a7-c4a84d04ab6b
+  MODULE_TYPE = BASE
+  VERSION_STRING = 0.1
+  LIBRARY_CLASS = PlatformPeiLib|SEC
+[Sources]
+  PlatformPeiLib.c
+[Packages]
+  ArmPkg/ArmPkg.dec
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  EmbeddedPkg/EmbeddedPkg.dec
+  Silicon/Qualcomm/QcomPkg/QcomPkg.dec
+  Silicon/Qualcomm/sm8250/sm8250.dec
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  HobLib
+  MemoryMapHelperLib
+  PcdLib
+[FixedPcd]
+  gArmTokenSpaceGuid.PcdFvBaseAddress
+  gArmTokenSpaceGuid.PcdFvSize

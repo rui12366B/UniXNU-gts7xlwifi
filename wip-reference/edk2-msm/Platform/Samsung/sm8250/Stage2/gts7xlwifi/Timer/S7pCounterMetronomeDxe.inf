@@ -1,0 +1,26 @@
+## SPDX-License-Identifier: BSD-2-Clause-Patent
+[Defines]
+  INF_VERSION = 0x0001001B
+  BASE_NAME = S7pCounterMetronomeDxe
+  FILE_GUID = 220CA2E5-B887-4086-91AC-373E573F4113
+  MODULE_TYPE = DXE_DRIVER
+  VERSION_STRING = 0.1
+  ENTRY_POINT = S7pCounterMetronomeEntry
+[Sources]
+  S7pCounter.h
+  S7pCounterCore.c
+  S7pCounterMetronomeDxe.c
+  S7pCounterRegisters.S
+[Packages]
+  MdePkg/MdePkg.dec
+  ArmPkg/ArmPkg.dec
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  BaseLib
+  BaseMemoryLib
+  CacheMaintenanceLib
+[Protocols]
+  gEfiMetronomeArchProtocolGuid
+[Depex]
+  TRUE

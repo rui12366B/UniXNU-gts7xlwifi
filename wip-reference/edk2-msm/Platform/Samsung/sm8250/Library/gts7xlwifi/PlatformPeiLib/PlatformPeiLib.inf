@@ -1,0 +1,27 @@
+## @file
+# Device-local FV publication for the SM-T970 stage-0 target.
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION    = 0x0001001B
+  BASE_NAME      = Gts7xlwifiStage0PlatformPeiLib
+  FILE_GUID      = F18BD996-A6A9-486D-B4C0-8FDCB8131ABA
+  MODULE_TYPE    = SEC
+  VERSION_STRING = 0.1
+  LIBRARY_CLASS  = PlatformPeiLib|SEC
+
+[Sources]
+  PlatformPeiLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  ArmPkg/ArmPkg.dec
+
+[LibraryClasses]
+  HobLib
+  PcdLib
+
+[FixedPcd]
+  gArmTokenSpaceGuid.PcdFvBaseAddress
+  gArmTokenSpaceGuid.PcdFvSize

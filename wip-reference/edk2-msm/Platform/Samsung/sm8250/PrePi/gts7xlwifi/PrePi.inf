@@ -1,0 +1,53 @@
+## @file
+# Device-local SEC entry for the SM-T970 stage-0 diagnostic target.
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION    = 0x0001001B
+  BASE_NAME      = Gts7xlwifiStage0Sec
+  FILE_GUID      = 6289D834-40E2-481A-9BB1-5143188E6228
+  MODULE_TYPE    = SEC
+  VERSION_STRING = 0.1
+
+[Sources.common]
+  Pi.c
+
+[Sources.AARCH64]
+  ModuleEntryPoint.S | GCC
+
+[Packages]
+  ArmPkg/ArmPkg.dec
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  EmbeddedPkg/EmbeddedPkg.dec
+  Silicon/Qualcomm/QcomPkg/QcomPkg.dec
+  Platform/Samsung/sm8250/gts7xlwifi.dec
+
+[LibraryClasses]
+  ArmLib
+  BaseLib
+  CacheMaintenanceLib
+  DebugLib
+  ExtractGuidedSectionLib
+  HobLib
+  LzmaDecompressLib
+  MemoryAllocationLib
+  MemoryInitPeiLib
+  PlatformPeiLib
+  PlatformPrePiLib
+  PrePiHobListPointerLib
+  PrePiLib
+
+[FixedPcd]
+  gArmTokenSpaceGuid.PcdSystemMemoryBase
+  gArmTokenSpaceGuid.PcdSystemMemorySize
+  gArmTokenSpaceGuid.PcdCpuVectorBaseAddress
+  gArmTokenSpaceGuid.PcdFdBaseAddress
+  gArmTokenSpaceGuid.PcdFdSize
+  gEmbeddedTokenSpaceGuid.PcdPrePiStackBase
+  gEmbeddedTokenSpaceGuid.PcdPrePiStackSize
+  gEmbeddedTokenSpaceGuid.PcdPrePiCpuIoSize
+  gQcomTokenSpaceGuid.PcdUefiMemPoolBase
+  gQcomTokenSpaceGuid.PcdUefiMemPoolSize
+  gGts7xlwifiTokenSpaceGuid.PcdDeviceTreeStore

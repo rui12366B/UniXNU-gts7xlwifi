@@ -1,0 +1,52 @@
+## @file
+# One-shot IRQ foreground runner and reviewed private backend; no CPU/Timer AP.
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+[Defines]
+  INF_VERSION = 0x0001001B
+  BASE_NAME = Gts7xlwifiStage5cRunner
+  FILE_GUID = 167F753A-956D-4021-8B90-242613542289
+  MODULE_TYPE = DXE_DRIVER
+  VERSION_STRING = 0.1
+  ENTRY_POINT = Stage5RunnerEntry
+
+[Sources]
+  Stage5RunnerDxe.c
+  Stage5Common.c
+  Stage5Common.h
+  Stage5Policy.c
+  Stage5Policy.h
+  Stage5ControlRead.S
+  S7pOneShot.h
+  S7pTimerHandoff.h
+  S7pOneShotInternal.h
+  S7pOneShotOffsets.h
+  S7pOneShotCore.c
+  S7pOneShotAArch64.S
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+  MemoryAllocationLib
+  DevicePathLib
+  BaseLib
+  BaseMemoryLib
+  CacheMaintenanceLib
+
+[Protocols]
+  gEfiLoadedImageProtocolGuid
+  gEfiFirmwareVolume2ProtocolGuid
+  gEfiDevicePathProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+  gEfiCpuArchProtocolGuid
+  gEfiTimerArchProtocolGuid
+
+[BuildOptions]
+  GCC:*_*_AARCH64_CC_FLAGS = -mgeneral-regs-only -ffixed-x18
+
+[Depex]
+  TRUE

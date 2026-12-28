@@ -1,0 +1,27 @@
+## @file Independent real Core memory-map/EBS child application.
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+[Defines]
+ INF_VERSION = 0x0001001B
+ BASE_NAME = Gts7xlwifiStage6cExitBootApp
+ FILE_GUID = c280f534-c577-4e54-9df8-b9a966ce6c03
+ MODULE_TYPE = UEFI_APPLICATION
+ VERSION_STRING = 0.1
+ ENTRY_POINT = Stage6ExitBootAppEntry
+[Sources]
+ Stage6ExitBootApp.c
+ S7pExitBootMemory.c
+ S7pExitBootMemory.h
+ S7pExitBoot.h
+[Packages]
+ MdePkg/MdePkg.dec
+ MdeModulePkg/MdeModulePkg.dec
+[LibraryClasses]
+ UefiApplicationEntryPoint
+[Protocols]
+ gEfiLoadedImageProtocolGuid
+[Guids]
+ gEfiEventBeforeExitBootServicesGuid
+ gEfiEventExitBootServicesGuid
+ gEventExitBootServicesFailedGuid
+[BuildOptions]
+ GCC:*_*_AARCH64_CC_FLAGS = -mgeneral-regs-only -ffixed-x18 -fno-tree-vectorize -fno-tree-slp-vectorize

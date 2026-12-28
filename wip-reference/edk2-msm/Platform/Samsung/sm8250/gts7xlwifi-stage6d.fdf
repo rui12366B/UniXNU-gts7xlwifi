@@ -1,0 +1,54 @@
+## @file
+# Independent Stage6d FDF; only the terminal runner is in Apriori.
+# Other fixed-GUID modules are loaded explicitly from this FV by the runner.
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+[FD.GTS7XLWIFI_STAGE6D]
+BaseAddress = $(FD_BASE)|gArmTokenSpaceGuid.PcdFdBaseAddress
+Size = $(FD_SIZE)|gArmTokenSpaceGuid.PcdFdSize
+ErasePolarity = 1
+BlockSize = 0x1000
+NumBlocks = 0x700
+0x00000000|0x00700000
+gArmTokenSpaceGuid.PcdFvBaseAddress|gArmTokenSpaceGuid.PcdFvSize
+FV = FVMAIN_COMPACT
+
+[FV.FVMAIN]
+BlockSize = 0x40
+NumBlocks = 0
+FvAlignment = 8
+ERASE_POLARITY = 1
+MEMORY_MAPPED = TRUE
+WRITE_STATUS = TRUE
+READ_STATUS = TRUE
+  APRIORI DXE {
+    INF Platform/Samsung/sm8250/Stage6d/gts7xlwifi/Runner/Stage6RunnerDxe.inf
+  }
+  INF MdeModulePkg/Core/Dxe/DxeMain.inf
+  INF Platform/Samsung/sm8250/Stage6d/gts7xlwifi/Runner/Stage6RunnerDxe.inf
+  INF MdeModulePkg/Core/RuntimeDxe/RuntimeDxe.inf
+  INF Platform/Samsung/sm8250/Stage6d/gts7xlwifi/App/Stage6ExitBootApp.inf
+  INF Platform/Samsung/sm8250/Stage1/gts7xlwifi/Gop/S7pGopDxe.inf
+
+  INF Platform/Samsung/sm8250/Stage2/gts7xlwifi/RamMedia/S7pRamMediaDxe.inf
+  INF MdeModulePkg/Universal/Disk/DiskIoDxe/DiskIoDxe.inf
+  INF MdeModulePkg/Universal/Disk/UnicodeCollation/EnglishDxe/EnglishDxe.inf
+  INF FatPkg/EnhancedFatDxe/Fat.inf
+  FILE FREEFORM = 45260553-1B75-4A1C-B501-C782F5CF149B {
+    SECTION RAW = $(STAGE6D_MEDIA_IMAGE)
+  }
+
+[FV.FVMAIN_COMPACT]
+FvAlignment = 8
+ERASE_POLARITY = 1
+MEMORY_MAPPED = TRUE
+WRITE_STATUS = TRUE
+READ_STATUS = TRUE
+  INF Platform/Samsung/sm8250/PrePi/gts7xlwifi/PrePi.inf
+  FILE FV_IMAGE = 4F984A38-3910-4EC5-9392-6A56582F1394 {
+    SECTION GUIDED EE4E5898-3914-4259-9D6E-DC7BD79403CF PROCESSING_REQUIRED = TRUE {
+      SECTION FV_IMAGE = FVMAIN
+    }
+  }
+# Generic FFS rules only; this include adds no modules.
+!include Silicon/Qualcomm/QcomPkg/QcomCommonFdf.inc

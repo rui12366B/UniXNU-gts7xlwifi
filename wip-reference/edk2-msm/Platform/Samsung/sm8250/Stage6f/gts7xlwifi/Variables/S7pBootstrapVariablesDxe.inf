@@ -1,0 +1,31 @@
+## Private diagnostic read service; no standard variable architectural readiness.
+## SPDX-License-Identifier: BSD-2-Clause-Patent
+[Defines]
+  INF_VERSION = 0x0001001B
+  BASE_NAME = S7pBootstrapVariablesDxe
+  FILE_GUID = 7EBF6BAF-6B2F-4430-A960-25709C066F01
+  MODULE_TYPE = DXE_RUNTIME_DRIVER
+  VERSION_STRING = 0.1
+  ENTRY_POINT = S7pBootstrapVariablesEntry
+[Sources]
+  S7pBootstrapVariables.h
+  S7pBootstrapVariablesCore.c
+  S7pBootstrapVariablesDxe.c
+[Packages]
+  MdePkg/MdePkg.dec
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  BaseLib
+  BaseMemoryLib
+  CacheMaintenanceLib
+[Protocols]
+  gEfiLoadedImageProtocolGuid
+  gEfiVariableArchProtocolGuid ## CONSUMES only to reject existing provider
+  gEfiVariableWriteArchProtocolGuid ## CONSUMES only to reject existing provider
+[Guids]
+  gEfiEventBeforeExitBootServicesGuid
+[BuildOptions]
+  GCC:*_*_AARCH64_CC_FLAGS = -mgeneral-regs-only -ffixed-x18
+[Depex]
+  TRUE

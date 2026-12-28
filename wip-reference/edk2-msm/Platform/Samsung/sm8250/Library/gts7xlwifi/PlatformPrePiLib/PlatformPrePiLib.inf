@@ -1,0 +1,19 @@
+## @file
+# SM-T970 stage-0 platform hook with no peripheral initialization.
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION    = 0x0001001B
+  BASE_NAME      = Gts7xlwifiStage0PlatformPrePiLib
+  FILE_GUID      = 957D932B-9D2A-4527-A790-E795485AD40C
+  MODULE_TYPE    = SEC
+  VERSION_STRING = 0.1
+  LIBRARY_CLASS  = PlatformPrePiLib|SEC
+
+[Sources]
+  PlatformPrePiLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  Silicon/Qualcomm/QcomPkg/QcomPkg.dec

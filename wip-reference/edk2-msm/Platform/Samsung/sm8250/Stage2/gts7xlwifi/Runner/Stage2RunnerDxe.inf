@@ -1,0 +1,51 @@
+## @file
+# Bounded diagnostic runner; does not implement BDS.
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+[Defines]
+  INF_VERSION = 0x0001001B
+  BASE_NAME = Gts7xlwifiStage2Runner
+  FILE_GUID = DF72B748-3687-43F6-AB34-C29A36D3746C
+  MODULE_TYPE = DXE_DRIVER
+  VERSION_STRING = 0.1
+  ENTRY_POINT = Stage2RunnerEntry
+
+[Sources]
+  Stage2RunnerDxe.c
+  Stage2Common.c
+  Stage2Common.h
+  S7pCounter.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  UefiLib
+  MemoryAllocationLib
+  DevicePathLib
+  BaseLib
+  BaseMemoryLib
+  CacheMaintenanceLib
+
+[Protocols]
+  gEfiBlockIoProtocolGuid
+  gEfiSimpleFileSystemProtocolGuid
+  gEfiDevicePathProtocolGuid
+  gEfiRuntimeArchProtocolGuid
+  gEfiMetronomeArchProtocolGuid
+  gEfiUnicodeCollation2ProtocolGuid
+  gEfiDiskIoProtocolGuid
+  gEfiLoadedImageProtocolGuid
+  gEfiFirmwareVolume2ProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+  gEfiSimpleTextOutProtocolGuid
+  gEfiHiiDatabaseProtocolGuid
+  gEfiHiiFontProtocolGuid
+  gEfiHiiStringProtocolGuid
+  gEfiHiiConfigRoutingProtocolGuid
+
+[Depex]
+  TRUE

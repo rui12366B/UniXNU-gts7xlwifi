@@ -1,0 +1,63 @@
+## Resident CPU/Timer and real UEFI loader handoff diagnostic. SPDX-License-Identifier: BSD-2-Clause-Patent
+[Defines]
+  INF_VERSION = 0x0001001B
+  BASE_NAME = Gts7xlwifiStage6dRunner
+  FILE_GUID = C636FD24-0270-4B87-A9FE-5C05151757CD
+  MODULE_TYPE = DXE_DRIVER
+  VERSION_STRING = 0.1
+  ENTRY_POINT = Stage6RunnerEntry
+[Sources]
+  Stage6RunnerDxe.c
+  Stage6Common.c
+  Stage6Common.h
+  S7pWindowsLoad.h
+  S7pWindowsLoad.c
+  S7pWindowsLoadBounds.c
+  WindowsInput.h
+  ../App/S7pExitBoot.h
+  Stage6ControlRead.S
+  Stage6AsyncProbe.S
+  S7pTimerArch.h
+  S7pTimerInternal.h
+  S7pTimerArch.c
+  S7pTimerAccess.S
+  S7pOneShot.h
+  S7pOneShotInternal.h
+  S7pOneShotOffsets.h
+  S7pOneShotCore.c
+  S7pOneShotAArch64.S
+  S7pCpuPrepare.h
+  S7pCpuArch.c
+  S7pCpuArch.h
+  S7pCpuInternal.h
+  S7pCpuControl.S
+  S7pCpuException.S
+[Packages]
+  MdePkg/MdePkg.dec
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+  MemoryAllocationLib
+  DevicePathLib
+  BaseLib
+  BaseMemoryLib
+  CacheMaintenanceLib
+[Protocols]
+  gEfiLoadedImageProtocolGuid
+  gEfiFirmwareVolume2ProtocolGuid
+  gEfiDevicePathProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+  gEfiCpuArchProtocolGuid
+  gEfiTimerArchProtocolGuid
+  gEfiRuntimeArchProtocolGuid
+  gEfiSimpleFileSystemProtocolGuid
+  gEfiBlockIoProtocolGuid
+  gEfiDiskIoProtocolGuid
+  gEfiUnicodeCollation2ProtocolGuid
+[Guids]
+  gEfiFileInfoGuid
+[BuildOptions]
+  GCC:*_*_AARCH64_CC_FLAGS = -mgeneral-regs-only -ffixed-x18
+[Depex]
+  TRUE

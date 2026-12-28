@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+[Defines]
+  INF_VERSION = 0x0001001B
+  BASE_NAME = Gts7xlwifiUpstreamMemoryInit
+  FILE_GUID = b840eeb5-fc0b-5e96-85f6-502d69f286bf
+  MODULE_TYPE = BASE
+  VERSION_STRING = 0.1
+  LIBRARY_CLASS = MemoryInitPeiLib|SEC PEIM
+[Sources]
+  MemoryInit.c
+[Packages]
+  ArmPkg/ArmPkg.dec
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  EmbeddedPkg/EmbeddedPkg.dec
+  Silicon/Qualcomm/QcomPkg/QcomPkg.dec
+[LibraryClasses]
+  ArmMmuLib
+  BaseLib
+  HobLib
+  PlatformMemoryMapLib

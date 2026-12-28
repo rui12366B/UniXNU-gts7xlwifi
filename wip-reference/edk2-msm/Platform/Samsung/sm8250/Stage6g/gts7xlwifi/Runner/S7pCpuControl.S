@@ -1,0 +1,429 @@
+/* SPDX-License-Identifier: BSD-2-Clause-Patent */
+.text
+.balign 4
+.global S7pCpuRead
+S7pCpuRead:
+  cmp x0,#10
+  b.hi 99f
+  adr x9,1f
+  ldrsw x10,[x9,x0,lsl #2]
+  add x9,x9,x10
+  br x9
+.balign 4
+1:
+  .word .Lr0-1b
+  .word .Lr1-1b
+  .word .Lr2-1b
+  .word .Lr3-1b
+  .word .Lr4-1b
+  .word .Lr5-1b
+  .word .Lr6-1b
+  .word .Lr7-1b
+  .word .Lr8-1b
+  .word .Lr9-1b
+  .word .Lr10-1b
+.Lr0: mrs x0,daif; ret
+.Lr1: mrs x0,vbar_el1; ret
+.Lr2: mrs x0,sp_el0; ret
+.Lr3: mrs x0,CurrentEL; ret
+.Lr4: mrs x0,SPSel; ret
+.Lr5: mrs x0,cpacr_el1; ret
+.Lr6: mrs x0,sctlr_el1; ret
+.Lr7: mrs x0,cntv_ctl_el0; ret
+.Lr8: mrs x0,ctr_el0; ret
+.Lr9: mrs x0,cntvct_el0; ret
+.Lr10: mrs x0,cntfrq_el0; ret
+99: mov x0,#0; ret
+.global S7pCpuWrite
+S7pCpuWrite:
+  cmp x0,#1
+  b.eq 1f
+  cmp x0,#2
+  b.eq 2f
+  cmp x0,#7
+  b.eq 3f
+  ret
+1: dsb sy; msr vbar_el1,x1; isb; ret
+2: msr sp_el0,x1; isb; ret
+3: msr cntv_ctl_el0,x1; isb; ret
+.global S7pCpuMaskIrq
+S7pCpuMaskIrq:
+  cbz x0,1f
+  msr daifset,#2
+  isb
+  ret
+1: msr daifclr,#2
+  isb
+  ret
+.global S7pCpuWaitForever
+S7pCpuWaitForever:
+  msr daifset,#15
+1: wfe; b 1b
+
+.global S7pCpuClobberFpState
+S7pCpuClobberFpState:
+  movi v0.16b,#0
+  movi v1.16b,#0
+  movi v2.16b,#0
+  movi v3.16b,#0
+  movi v4.16b,#0
+  movi v5.16b,#0
+  movi v6.16b,#0
+  movi v7.16b,#0
+  movi v8.16b,#0
+  movi v9.16b,#0
+  movi v10.16b,#0
+  movi v11.16b,#0
+  movi v12.16b,#0
+  movi v13.16b,#0
+  movi v14.16b,#0
+  movi v15.16b,#0
+  movi v16.16b,#0
+  movi v17.16b,#0
+  movi v18.16b,#0
+  movi v19.16b,#0
+  movi v20.16b,#0
+  movi v21.16b,#0
+  movi v22.16b,#0
+  movi v23.16b,#0
+  movi v24.16b,#0
+  movi v25.16b,#0
+  movi v26.16b,#0
+  movi v27.16b,#0
+  movi v28.16b,#0
+  movi v29.16b,#0
+  movi v30.16b,#0
+  movi v31.16b,#0
+  msr fpsr,xzr
+  msr fpcr,xzr
+  mov x18,xzr
+  ret
+
+.global S7pCpuProbeAssembly
+S7pCpuProbeAssembly:
+  sub sp,sp,#576
+  add x11,sp,#512
+  stp x18,x19,[x11]
+  stp x20,x30,[x11,#16]
+  mrs x9,fpcr
+  mrs x10,fpsr
+  stp x9,x10,[x11,#32]
+  stp q0,q1,[sp,#0]
+  stp q2,q3,[sp,#32]
+  stp q4,q5,[sp,#64]
+  stp q6,q7,[sp,#96]
+  stp q8,q9,[sp,#128]
+  stp q10,q11,[sp,#160]
+  stp q12,q13,[sp,#192]
+  stp q14,q15,[sp,#224]
+  stp q16,q17,[sp,#256]
+  stp q18,q19,[sp,#288]
+  stp q20,q21,[sp,#320]
+  stp q22,q23,[sp,#352]
+  stp q24,q25,[sp,#384]
+  stp q26,q27,[sp,#416]
+  stp q28,q29,[sp,#448]
+  stp q30,q31,[sp,#480]
+  movi v0.16b,#128
+  movi v1.16b,#129
+  movi v2.16b,#130
+  movi v3.16b,#131
+  movi v4.16b,#132
+  movi v5.16b,#133
+  movi v6.16b,#134
+  movi v7.16b,#135
+  movi v8.16b,#136
+  movi v9.16b,#137
+  movi v10.16b,#138
+  movi v11.16b,#139
+  movi v12.16b,#140
+  movi v13.16b,#141
+  movi v14.16b,#142
+  movi v15.16b,#143
+  movi v16.16b,#144
+  movi v17.16b,#145
+  movi v18.16b,#146
+  movi v19.16b,#147
+  movi v20.16b,#148
+  movi v21.16b,#149
+  movi v22.16b,#150
+  movi v23.16b,#151
+  movi v24.16b,#152
+  movi v25.16b,#153
+  movi v26.16b,#154
+  movi v27.16b,#155
+  movi v28.16b,#156
+  movi v29.16b,#157
+  movi v30.16b,#158
+  movi v31.16b,#159
+  mov x9,#0x400000
+  msr fpcr,x9
+  mov x9,#0x8000000
+  msr fpsr,x9
+  movz x18,#0x18C6
+  movk x18,#0x18C6,lsl #16
+.global S7pCpuProbeInstruction
+S7pCpuProbeInstruction:
+  brk #0x7361
+  mov x19,#1
+  ldr x9,=0x8080808080808080
+  umov x10,v0.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v0.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x8181818181818181
+  umov x10,v1.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v1.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x8282828282828282
+  umov x10,v2.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v2.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x8383838383838383
+  umov x10,v3.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v3.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x8484848484848484
+  umov x10,v4.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v4.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x8585858585858585
+  umov x10,v5.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v5.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x8686868686868686
+  umov x10,v6.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v6.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x8787878787878787
+  umov x10,v7.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v7.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x8888888888888888
+  umov x10,v8.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v8.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x8989898989898989
+  umov x10,v9.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v9.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x8a8a8a8a8a8a8a8a
+  umov x10,v10.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v10.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x8b8b8b8b8b8b8b8b
+  umov x10,v11.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v11.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x8c8c8c8c8c8c8c8c
+  umov x10,v12.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v12.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x8d8d8d8d8d8d8d8d
+  umov x10,v13.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v13.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x8e8e8e8e8e8e8e8e
+  umov x10,v14.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v14.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x8f8f8f8f8f8f8f8f
+  umov x10,v15.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v15.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x9090909090909090
+  umov x10,v16.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v16.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x9191919191919191
+  umov x10,v17.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v17.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x9292929292929292
+  umov x10,v18.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v18.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x9393939393939393
+  umov x10,v19.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v19.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x9494949494949494
+  umov x10,v20.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v20.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x9595959595959595
+  umov x10,v21.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v21.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x9696969696969696
+  umov x10,v22.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v22.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x9797979797979797
+  umov x10,v23.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v23.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x9898989898989898
+  umov x10,v24.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v24.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x9999999999999999
+  umov x10,v25.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v25.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x9a9a9a9a9a9a9a9a
+  umov x10,v26.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v26.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x9b9b9b9b9b9b9b9b
+  umov x10,v27.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v27.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x9c9c9c9c9c9c9c9c
+  umov x10,v28.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v28.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x9d9d9d9d9d9d9d9d
+  umov x10,v29.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v29.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x9e9e9e9e9e9e9e9e
+  umov x10,v30.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v30.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  ldr x9,=0x9f9f9f9f9f9f9f9f
+  umov x10,v31.d[0]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  umov x10,v31.d[1]
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  movz x9,#0x18C6
+  movk x9,#0x18C6,lsl #16
+  cmp x18,x9
+  csel x19,x19,xzr,eq
+  mrs x10,fpcr
+  mov x9,#0x400000
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  mrs x10,fpsr
+  mov x9,#0x8000000
+  cmp x10,x9
+  csel x19,x19,xzr,eq
+  mov x0,x19
+  ldp q0,q1,[sp,#0]
+  ldp q2,q3,[sp,#32]
+  ldp q4,q5,[sp,#64]
+  ldp q6,q7,[sp,#96]
+  ldp q8,q9,[sp,#128]
+  ldp q10,q11,[sp,#160]
+  ldp q12,q13,[sp,#192]
+  ldp q14,q15,[sp,#224]
+  ldp q16,q17,[sp,#256]
+  ldp q18,q19,[sp,#288]
+  ldp q20,q21,[sp,#320]
+  ldp q22,q23,[sp,#352]
+  ldp q24,q25,[sp,#384]
+  ldp q26,q27,[sp,#416]
+  ldp q28,q29,[sp,#448]
+  ldp q30,q31,[sp,#480]
+  add x11,sp,#512
+  ldp x9,x10,[x11,#32]
+  msr fpcr,x9
+  msr fpsr,x10
+  ldp x18,x19,[x11]
+  ldp x20,x30,[x11,#16]
+  add sp,sp,#576
+  ret

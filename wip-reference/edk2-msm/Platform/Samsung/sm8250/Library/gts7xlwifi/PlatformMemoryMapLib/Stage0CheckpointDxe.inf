@@ -1,0 +1,35 @@
+[Defines]
+  INF_VERSION = 0x0001001B
+  BASE_NAME = Gts7xlwifiStage0Checkpoint
+  FILE_GUID = 08f9b8c1-e095-4ae6-986c-7e08b80d67c0
+  MODULE_TYPE = DXE_DRIVER
+  VERSION_STRING = 0.1
+  ENTRY_POINT = Stage0CheckpointEntry
+[Sources]
+  Stage0CheckpointDxe.c
+  MemoryEvidence.c
+  Gts7xlwifiMemoryProfile.h
+  BoardMemoryData.inc
+  s7p_probe.h
+  s7p_probe_core.c
+  s7p_probe_edk2.c
+  s7p_fullscreen_probe.h
+  s7p_fullscreen_probe_core.c
+  s7p_fullscreen_probe_edk2.c
+[Packages]
+  MdePkg/MdePkg.dec
+  ArmPkg/ArmPkg.dec
+  Platform/Samsung/sm8250/gts7xlwifi.dec
+[LibraryClasses]
+  BaseLib
+  ArmLib
+  CacheMaintenanceLib
+  PcdLib
+  UefiDriverEntryPoint
+[FeaturePcd]
+  gGts7xlwifiTokenSpaceGuid.PcdGts7xlwifiVisualProbe
+  gGts7xlwifiTokenSpaceGuid.PcdGts7xlwifiFullScreenProbe
+[BuildOptions]
+  GCC:*_*_AARCH64_CC_FLAGS = -DS7P_PROBE_EDK2 -DS7P_FS_EDK2
+[Depex]
+  TRUE

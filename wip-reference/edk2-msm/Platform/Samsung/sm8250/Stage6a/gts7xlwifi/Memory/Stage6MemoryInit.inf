@@ -1,0 +1,28 @@
+[Defines]
+  INF_VERSION = 0x0001001B
+  BASE_NAME = Gts7xlwifiStage6MemoryInitPeiLib
+  FILE_GUID = 687122b2-681d-46a3-b728-1a94ec88fa61
+  MODULE_TYPE = BASE
+  VERSION_STRING = 0.1
+  LIBRARY_CLASS = MemoryInitPeiLib|SEC PEIM
+[Sources]
+  Stage6MemoryInit.c
+  ../../../Library/gts7xlwifi/PlatformMemoryMapLib/MemoryEvidence.c
+  ../../../Library/gts7xlwifi/PlatformMemoryMapLib/Gts7xlwifiMemoryProfile.h
+  ../../../Library/gts7xlwifi/PlatformMemoryMapLib/BoardMemoryData.inc
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  ArmPkg/ArmPkg.dec
+  Silicon/Qualcomm/QcomPkg/QcomPkg.dec
+  Platform/Samsung/sm8250/gts7xlwifi.dec
+[LibraryClasses]
+  ArmMmuLib
+  BaseLib
+  HobLib
+  PlatformMemoryMapLib
+  PcdLib
+[FeaturePcd]
+  gGts7xlwifiTokenSpaceGuid.PcdGts7xlwifiVisualProbe
+  gGts7xlwifiTokenSpaceGuid.PcdGts7xlwifiFullScreenProbe
+  gGts7xlwifiTokenSpaceGuid.PcdGts7xlwifiStage1Console

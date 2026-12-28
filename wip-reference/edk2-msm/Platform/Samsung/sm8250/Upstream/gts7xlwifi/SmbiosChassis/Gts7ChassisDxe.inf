@@ -1,0 +1,19 @@
+## SPDX-License-Identifier: BSD-2-Clause-Patent
+[Defines]
+  INF_VERSION = 0x0001001B
+  BASE_NAME = Gts7ChassisDxe
+  FILE_GUID = 0F60B3BF-5591-517E-B83F-7D88DBC22F72
+  MODULE_TYPE = DXE_DRIVER
+  VERSION_STRING = 0.1
+  ENTRY_POINT = Gts7ChassisEntry
+[Sources]
+  Gts7ChassisDxe.c
+[Packages]
+  MdePkg/MdePkg.dec
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+[Protocols]
+  gEfiSmbiosProtocolGuid
+[Depex]
+  gEfiSmbiosProtocolGuid

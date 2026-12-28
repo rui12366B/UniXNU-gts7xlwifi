@@ -1,0 +1,36 @@
+## SPDX-License-Identifier: BSD-2-Clause-Patent
+[Defines]
+  INF_VERSION = 0x0001001B
+  BASE_NAME = S7pReportProgressLib
+  FILE_GUID = 8e46c0b5-91af-4fdc-b630-4668518a3dab
+  MODULE_TYPE = DXE_DRIVER
+  VERSION_STRING = 0.1
+  LIBRARY_CLASS = ReportStatusCodeLib|DXE_CORE
+[Sources]
+  ReportStatusCodeLib.c
+  S7pInitProgress.c
+  S7pInitProgress.h
+  image-names.inc
+  ../EarlyProgress/S7pEarlyProgress.c
+  ../EarlyProgress/S7pEarlyProgress.h
+  ../EarlyProgress/font.inc
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+[LibraryClasses]
+  BaseLib
+  DebugLib
+  UefiBootServicesTableLib
+  BaseMemoryLib
+  PcdLib
+  DevicePathLib
+  PrintLib
+  CacheMaintenanceLib
+[Guids]
+  gEfiStatusCodeSpecificDataGuid
+  gEfiStatusCodeDataTypeDebugGuid
+[Protocols]
+  gEfiStatusCodeRuntimeProtocolGuid
+  gEfiLoadedImageProtocolGuid
+[Pcd]
+  gEfiMdePkgTokenSpaceGuid.PcdReportStatusCodePropertyMask

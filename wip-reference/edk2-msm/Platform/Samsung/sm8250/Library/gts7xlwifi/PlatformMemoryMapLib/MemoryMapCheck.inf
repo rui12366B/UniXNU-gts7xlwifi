@@ -1,0 +1,25 @@
+## @file
+# Module-only application; it is deliberately not a PlatformMemoryMapLib
+# instance for SEC/PrePi, which requires validated placement and attributes.
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+[Defines]
+  INF_VERSION                    = 0x0001001A
+  BASE_NAME                      = Gts7xlwifiMemoryCheck
+  FILE_GUID                      = 7b3fdca6-1f0b-49e0-8819-82ea04ecf570
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 0.1
+  ENTRY_POINT                    = UefiMain
+
+[Sources]
+  MemoryMapCheck.c
+  MemoryEvidence.c
+  Gts7xlwifiMemoryProfile.h
+  BoardMemoryData.inc
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  UefiApplicationEntryPoint
+  UefiLib

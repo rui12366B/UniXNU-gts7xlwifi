@@ -1,0 +1,57 @@
+# Local hardware test based on the SM-T970 T970XXS7DXH1 AP recovery.
+# Stock recovery SHA-256: ed292becdb1faa2976ae62edaf18c4281154ab8b676bc834ab0d3720fecbeb39
+
+[device]
+codename = "gts7xlwifi"
+brand = "Samsung"
+model = "Galaxy Tab S7+ (SM-T970)"
+ab = false
+bringup_only = true
+soc = { hans = "骁龙 865+", hant = "Snapdragon 865+", en = "Snapdragon 865+" }
+os_version_prop = "ro.build.version.incremental"
+
+[display]
+# T970XXS7DXH1 panel timing and the stock ro.sf.lcd_density.
+width = 2800
+height = 1752
+density = 340
+diagonal = 12.4
+# The S6TUUM3 panel's stock HBM table starts at level 256.
+backlight_max = 255
+
+[touch]
+# The panel reports portrait axes. Use the same transform as T970 TWRP.
+swap_xy = true
+flip_y = true
+
+[wlan]
+# QCA6390 (cnss2 + built-in qcacld) in the Paradigm kernel. Recovery has no
+# QRTR name service, so Skyward runs its own; then fs_ready once and the
+# driver load that Android's Wi-Fi HAL does by writing ON to /dev/wlan.
+modules = []
+qrtr_ns = true
+# qcacld's probe fails with -EFAULT (cds_smmu_mem_map_setup) unless IPA has
+# finished its own start-up, which Android triggers by writing 1 to /dev/ipa
+# once the modem firmware partition is mounted where the loader looks.
+mounts = [{ device = "/dev/block/by-name/apnhlos", at = "/vendor/firmware_mnt", filesystem = "vfat" }]
+writes = [
+    # A failed IPA firmware load ends in ipa_assert, a kernel panic: only
+    # start IPA when its firmware is where the kernel's loader looks.
+    { path = "/dev/ipa", value = "1", only_if_exists = ["/vendor/firmware_mnt/image/ipa_fws.mdt", "/vendor/firmware_mnt/image/IPA_FWS.MDT"] },
+    { path = "/sys/kernel/cnss/fs_ready", value = "1", after_kmsg = ["IPA driver initialization was successful", "FW loading process", "Failed to load", "ipa3_pil"], wait_secs = 20 },
+    # Android loads the driver only after cold-boot calibration is done.
+    { path = "/dev/wlan", value = "ON", after_kmsg = ["Calibration completed", "Calibration timed out", "Timeout waiting for calibration"], wait_secs = 60 },
+]
+interface = "wlan0"
+supplicant = "/skyward/wlan/wpa_supplicant"
+probe = "http://connect.rom.miui.com/generate_204"
+
+[windows]
+# Windows 11 beside Android: Dual boot writes the one boot partition with
+# Windows' boot image (the UEFI firmware packed as a boot image) or with
+# Android's, saved before Windows' first took its place. Both images are
+# kept in this folder of the EFI system partition.
+esp = "esp"
+folder = "S7P-DUALBOOT"
+boot = "boot"
+name = "Windows 11"

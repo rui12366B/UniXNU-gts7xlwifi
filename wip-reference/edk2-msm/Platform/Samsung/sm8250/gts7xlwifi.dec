@@ -1,0 +1,20 @@
+## @file
+# Minimal SM-T970 stage-0 configuration, independent of SimpleInit.
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+[Defines]
+  DEC_SPECIFICATION = 0x0001001B
+  PACKAGE_NAME      = Gts7xlwifiStage0Pkg
+  PACKAGE_GUID      = b83c97a2-e81c-46da-9766-105783448faf
+  PACKAGE_VERSION   = 0.1
+
+[Guids]
+  gGts7xlwifiTokenSpaceGuid = { 0x8c99d041, 0xa4ad, 0x4411, { 0x94, 0xe6, 0x4c, 0x87, 0x1e, 0x1a, 0x53, 0x0e } }
+
+[PcdsFixedAtBuild]
+  gGts7xlwifiTokenSpaceGuid.PcdDeviceTreeStore|0|UINT64|0x00000001
+
+[PcdsFeatureFlag]
+  gGts7xlwifiTokenSpaceGuid.PcdGts7xlwifiVisualProbe|FALSE|BOOLEAN|0x00000002
+  gGts7xlwifiTokenSpaceGuid.PcdGts7xlwifiFullScreenProbe|FALSE|BOOLEAN|0x00000003
+  gGts7xlwifiTokenSpaceGuid.PcdGts7xlwifiStage1Console|FALSE|BOOLEAN|0x00000004

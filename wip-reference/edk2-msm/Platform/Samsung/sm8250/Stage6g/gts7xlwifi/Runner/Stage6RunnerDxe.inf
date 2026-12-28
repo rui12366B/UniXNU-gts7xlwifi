@@ -1,0 +1,83 @@
+## Resident CPU/Timer and actual Microsoft EFI entry observation. SPDX-License-Identifier: BSD-2-Clause-Patent
+[Defines]
+  INF_VERSION = 0x0001001B
+  BASE_NAME = Gts7xlwifiStage6gRunner
+  FILE_GUID = bc0e125c-be5d-4116-8aa8-8e7a7166f4e8
+  MODULE_TYPE = DXE_DRIVER
+  VERSION_STRING = 0.1
+  ENTRY_POINT = Stage6RunnerEntry
+[Sources]
+  Stage6RunnerDxe.c
+  Stage6Common.c
+  Stage6Common.h
+  S7pPsciQuery.h
+  S7pPsciQuery.c
+  S7pAcpi.h
+  S7pAcpiCore.h
+  S7pAcpiCore.c
+  S7pAcpi.c
+  S7pWindowsEntry.h
+  S7pWindowsEntry.c
+  S7pWindowsEntryBounds.c
+  WindowsInput.h
+  S7pConsole.h
+  S7pConsole.c
+  Stage6ControlRead.S
+  Stage6AsyncProbe.S
+  S7pTimerArch.h
+  S7pTimerInternal.h
+  S7pTimerArch.c
+  S7pTimerAccess.S
+  S7pOneShot.h
+  S7pOneShotInternal.h
+  S7pOneShotOffsets.h
+  S7pOneShotCore.c
+  S7pOneShotAArch64.S
+  S7pCpuPrepare.h
+  S7pCpuArch.c
+  S7pCpuArch.h
+  S7pCpuInternal.h
+  S7pCpuControl.S
+  S7pCpuException.S
+[Packages]
+  MdePkg/MdePkg.dec
+  ArmPkg/ArmPkg.dec
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+  MemoryAllocationLib
+  DevicePathLib
+  BaseLib
+  BaseMemoryLib
+  ArmSmcLib
+  CacheMaintenanceLib
+[Protocols]
+  gEfiLoadedImageProtocolGuid
+  gEfiFirmwareVolume2ProtocolGuid
+  gEfiDevicePathProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+  gEfiCpuArchProtocolGuid
+  gEfiTimerArchProtocolGuid
+  gEfiRuntimeArchProtocolGuid
+  gEfiSimpleFileSystemProtocolGuid
+  gEfiBlockIoProtocolGuid
+  gEfiDiskIoProtocolGuid
+  gEfiUnicodeCollation2ProtocolGuid
+  gEfiSimpleTextOutProtocolGuid
+  gEfiSimpleTextInProtocolGuid
+  gEfiHiiDatabaseProtocolGuid
+  gEfiHiiFontProtocolGuid
+  gEfiHiiStringProtocolGuid
+  gEfiHiiConfigRoutingProtocolGuid
+  gEfiMetronomeArchProtocolGuid
+[Guids]
+  gEfiAcpi20TableGuid
+  gEfiAcpi10TableGuid
+  gEfiEventBeforeExitBootServicesGuid
+  gEfiEventExitBootServicesGuid
+  gEfiFileInfoGuid
+[BuildOptions]
+  GCC:*_*_AARCH64_CC_FLAGS = -mgeneral-regs-only -ffixed-x18
+[Depex]
+  TRUE

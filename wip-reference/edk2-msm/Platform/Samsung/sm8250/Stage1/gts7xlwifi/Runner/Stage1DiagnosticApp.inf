@@ -1,0 +1,32 @@
+## @file
+# FV-loaded diagnostic application; no storage, input, timer, reset or OS handoff.
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+[Defines]
+  INF_VERSION = 0x0001001B
+  BASE_NAME = Gts7xlwifiStage1Diagnostic
+  FILE_GUID = E683B83B-952A-40F0-BC98-6706C218DD78
+  MODULE_TYPE = UEFI_APPLICATION
+  VERSION_STRING = 0.1
+  ENTRY_POINT = Stage1DiagnosticEntry
+
+[Sources]
+  Stage1DiagnosticApp.c
+  Stage1Common.c
+  Stage1Common.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  MemoryAllocationLib
+  BaseLib
+  BaseMemoryLib
+  CacheMaintenanceLib
+
+[Protocols]
+  gEfiLoadedImageProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+  gEfiSimpleTextOutProtocolGuid

@@ -1,0 +1,47 @@
+## @file
+# Read-only CPU/GIC preflight, no BDS/ACPI/PSCI/IRQ control.
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+[Defines]
+  INF_VERSION = 0x0001001B
+  BASE_NAME = Gts7xlwifiStage3Runner
+  FILE_GUID = 4CFC4D0C-E802-46AB-AEF2-3CA7E58151B9
+  MODULE_TYPE = DXE_DRIVER
+  VERSION_STRING = 0.1
+  ENTRY_POINT = Stage3RunnerEntry
+
+[Sources]
+  Stage3RunnerDxe.c
+  Stage3Common.c
+  Stage3Common.h
+  Stage3Policy.c
+  Stage3Policy.h
+  S7pGuard.h
+  S7pGuardInternal.h
+  S7pGuardCore.c
+  S7pGuardAArch64.S
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+  MemoryAllocationLib
+  DevicePathLib
+  BaseLib
+  BaseMemoryLib
+  CacheMaintenanceLib
+
+[Protocols]
+  gEfiLoadedImageProtocolGuid
+  gEfiFirmwareVolume2ProtocolGuid
+  gEfiDevicePathProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+
+[BuildOptions]
+  GCC:*_*_AARCH64_CC_FLAGS = -mgeneral-regs-only -DS7P_GUARD_ENABLE_GIC_READS=1 -DS7P_GUARD_ENABLE_UNMAPPED_TEST=1
+
+[Depex]
+  TRUE
